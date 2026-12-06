@@ -21,6 +21,7 @@ bash cloud/setup.sh        # npm install, phông + SFX, deep-filter, faster-whis
 | 4. Chèn cảnh bổ trợ (nếu có) | `python3 cloud/broll.py cut.mp4 plan.json cut_br.mp4` |
 | 5. Đưa video vào public | `cloud/to-webm.sh cut_br.mp4 ten.webm tieng.wav` |
 | 6. Tạo props | xem `cloud/example/make-props.astor1.mjs` (ví dụ thật) + `base-props.json` |
+| 6b. Soát đa dạng mẫu | `node cloud/check-variety.mjs props.json` — phải "ĐẠT" (mỗi mẫu ≤1 lần, ≥4 nhóm, ≥4 bố cục, mẫu quen tay ≤1/3) |
 | 7. Soát khung hình | `node cloud/render.mjs stills props.json frames.json W/stills` rồi tự nhìn ảnh |
 | 8. Bản nhẹ → duyệt → bản nét | `node cloud/render.mjs video props.json ra.mp4 lite` / `net` |
 | 9. Ảnh bìa | `node cloud/render.mjs cover cover.json bia.png` (ảnh nền đặt trong `public/cover/`) |
@@ -40,6 +41,7 @@ bash cloud/setup.sh        # npm install, phông + SFX, deep-filter, faster-whis
 
 ## Bảng mẫu chữ (xem trước khi chọn)
 `cloud/catalog/mau-chu-*.jpg`: ảnh chụp đủ 104 mẫu, đánh số + tên mẫu (sinh lại bằng `cloud/render.mjs stills` mỗi khi thêm/sửa mẫu).
+Dùng đủ 104 mẫu, đừng quanh quẩn ~22 mẫu của video mẫu — chọn mẫu chuyên dụng nhất trong nhóm (xem mục "Đa dạng mẫu" trong `cloud/skill/SKILL.md`).
 - Quy tắc chữ (đã chốt 8/10/2026): **không dùng kiểu "AI"** (chữ mảnh, viết thường kiểu câu văn, phát sáng neon tràn lan); ưu tiên chữ IN HOA đậm (Montserrat Black, Anton, Oswald, League Spartan) + dòng chữ ký viết tay / nhãn màu.
 - Số chỉ chạy (đếm lên) khi con số hiển thị ≥ 10.000; số nhỏ đứng yên.
 - Phụ đề phía dưới **tắt mặc định** (`subPosition: "tat"`); ý chính nhấn bằng khung chữ.

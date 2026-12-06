@@ -46,6 +46,8 @@ Biến trong chuỗi đường dẫn: `{JOB}` = `jobs/run/<id>` · `{ROOT}` = th
    `render video net` → `copy` ra `{EXPORT}`. **Bỏ bản nhẹ** (soát bằng ảnh đủ, tiết kiệm ~5,5 phút); vẫn gửi bản nén <30MB qua chat nếu người dùng cần xem trên điện thoại.
 Ví dụ đầy đủ: `cloud/example/job.parkcity.json`.
 
+Trước khi gửi phiếu dựng: soát props bằng `node cloud/check-variety.mjs props.json` (chạy trên bản clone cloud, hoặc trong `device_bash` nếu có node) — phải "ĐẠT".
+
 ## 4. Lỗi đã gặp
 - **`Host version "0.28.1" does not match binary version`** khi render: thiếu `node_modules\@esbuild\win32-x64\esbuild.exe` (npm install bị hỏng giữa chừng).
   Sửa: chạy lại `CAI-DAT.bat` (tự cài đúng bản), hoặc `npm pack @esbuild/win32-x64@<bản của esbuild>` rồi chép esbuild.exe vào.
