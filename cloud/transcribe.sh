@@ -9,7 +9,9 @@ from faster_whisper import WhisperModel
 wav, model_dir, out, vocab_file = sys.argv[1:5]
 vocab = [l.strip() for l in open(vocab_file, encoding="utf-8") if l.strip() and not l.startswith("#")]
 m = WhisperModel(model_dir, device="cpu", compute_type="int8")
-segs, info = m.transcribe(wav, language="vi", word_timestamps=True, vad_filter=True, beam_size=5, **({"hotwords": ", ".join(vocab)} if vocab else {}))
+import wave, numpy as np
+_w = wave.open(wav); audio = np.frombuffer(_w.readframes(_w.getnframes()), np.int16).astype(np.float32) / 32768.0  # không dùng av (lệch phiên bản → lỗi metadata_errors)
+segs, info = m.transcribe(audio, language="vi", word_timestamps=True, vad_filter=True, beam_size=5, **({"hotwords": ", ".join(vocab)} if vocab else {}))
 words, ss = [], []
 for s in segs:
     ss.append({"start": s.start, "end": s.end, "text": s.text.strip()})
