@@ -40,6 +40,8 @@ Lệnh: `cloud/denoise.sh <video> <ra.wav>`. Chuỗi xử lý:
 3. Hậu kỳ: `highpass=f=100` → `acompressor` (threshold −24 dB, ratio 2.5) → `volume=15dB` → `alimiter` (limit 0.87).
 4. Đo độ to: `ebur128` → mục tiêu khoảng **−15 LUFS** (mức to cho TikTok). Lệch thì chỉnh `volume=`.
 
+**Giọng nghe "lag, mất nhịp"** (anh Nhật, 6/12/2026 — quay ngoài trời gió to): khử hết 100% làm 21% khoảng nghỉ thành im bặt, giọng bật/tắt ~2,6 lần/giây. Sửa: `DF_ATTEN=18 cloud/denoise.sh …` (giới hạn khử 18 dB, bỏ post-filter, chừa chút tiếng nền) → còn 0% im bặt. Đo kiểm: tỷ lệ khung 50ms thấp hơn trung vị >25 dB phải ≈0%.
+
 **KHÔNG làm** (đã thử, người dùng chê):
 - `dynaudnorm` / `loudnorm` sau khi lọc → kéo tiếng nền lên lại.
 - gate / rnnoise + gate → lúc nói vẫn nghe tiếng xe, âm thanh phập phồng.

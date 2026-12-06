@@ -107,6 +107,7 @@ Cần: phiên Claude có máy ảo chạy lệnh được + quyền đọc repo 
 - "Đừng có zoom zoom vào mấy chỗ quan trọng" → tắt punch zoom.
 - "Sound effect nghe chán" → bộ nr-*; "chỉ thêm vào những chữ nhấn"; "SFX nghe không rõ" → đã cân mức. Anh Nhật gửi thêm "Bộ 1000 Sound Xu Hướng" (18/11/2026) và dặn skill dùng → thư viện `sfx-lib`.
 - "Không xoá ồn à / vẫn nghe tiếng xe máy, ô tô" → DeepFilterNet.
+- "Sao nghe giọng cứ như bị lag và mất nhịp" (6/12/2026, gió to) → khử ồn 100% làm giọng bật/tắt; dùng `DF_ATTEN=18` (giới hạn khử 18 dB). Xem `cloud/AM-THANH.md`.
 - "Hình ảnh bị sáng quá" → chỉnh màu nhẹ, hạ highlight.
 - "Chèn video để tránh bị 1 khung hình, chuyển cảnh chuyên nghiệp" → B-roll khớp nội dung.
 - "Bỏ meme hài, chuyên nghiệp"; "Không làm bừa, chắt lọc ý chính key".
