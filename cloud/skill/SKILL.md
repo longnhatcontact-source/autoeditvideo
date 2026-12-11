@@ -24,7 +24,7 @@ Biến video thô (quay mặt / ghi màn hình) thành video TikTok dọc 9:16 h
 4. **Nhận giọng nói**: faster-whisper `medium`, tiếng Việt, hotwords từ `tu-khoa.txt`, áp `sua-tu.txt`. Sửa chữ nghe nhầm theo ngữ cảnh + kịch bản (vd "mô giới"→"môi giới", "quy vạch"→"quy hoạch", "hiện hiếu"→"hiện hữu").
    - **TÊN RIÊNG (dự án, đường, chủ đầu tư, người) nghe chưa chắc → TRA WEB hoặc HỎI người dùng TRƯỚC khi đưa lên chữ.** Đừng đưa lên rồi mới báo. Vd whisper nghe "Metro Green Street" nhưng dự án thật là "Metro Grand Street"; "biệt thượng" là "biệt thự"; "Tây Ba Vì" là trục "Hồ Tây – Ba Vì".
    - **PHỤ ĐỀ PHÍA DƯỚI TẮT MẶC ĐỊNH** (`subPosition: "tat"`): ý chính được nhấn bằng khung chữ (bước 6). Chỉ bật khi người dùng yêu cầu; khi bật thì phụ đề ĐỨNG YÊN, cỡ tối đa 66px, màu nhấn #FFD23F, không hộp nền.
-5. **Tiêu đề mở đầu** (~2.5–4s đầu): câu mở đầu kịch bản; không có thì 1 câu gây tò mò đúng nội dung. Đúng 1 cụm 2–4 chữ trong `*…*` làm chữ khối lớn; phần trước = dòng chữ ký nhỏ, phần sau = dòng nhỏ dưới. Tiêu đề mở đầu KHÔNG có SFX.
+5. **Tiêu đề mở đầu** (~2.5–4s đầu): câu mở đầu kịch bản; không có thì 1 câu gây tò mò đúng nội dung. Đúng 1 cụm 2–4 chữ trong `*…*` làm chữ khối lớn; phần trước = dòng chữ ký nhỏ, phần sau = dòng nhỏ dưới. Tiêu đề mở đầu có 1 SFX nhẹ (whoosh) — anh Nhật yêu cầu 11/12/2026.
 6. **Khung chữ nhấn ý chính** (thay cho phụ đề) — CHỈ ý chính: luận điểm, dữ kiện then chốt, từng mục liệt kê, điểm cộng / điểm cần cân nhắc, chuyển ý ("tuy nhiên"), kết luận, lời kêu gọi. Không gắn câu đệm/lặp ý. Mật độ khoảng 1 khung / 5–7 giây (video 80–90s ≈ 12–15 khung).
    - `top` 1–4 chữ, `main` 1–4 chữ ≤22 ký tự (rút gọn ý, đúng lời thoại), `sub` ≤30 ký tự (con số / chi tiết).
    - Không bắt đầu trước khi tiêu đề kết thúc; cách nhau ≥2s; không chồng thời gian; 2 khung liền nhau không cùng mẫu.
@@ -52,7 +52,7 @@ Biến video thô (quay mặt / ghi màn hình) thành video TikTok dọc 9:16 h
 8. **Vị trí chữ**: KHÔNG che mắt/miệng/mặt. Video thường (mặt ở giữa–dưới): đặt CAO (y ≈ 0.17–0.32). Video selfie mặt chiếm giữa khung: đặt DƯỚI mặt, vùng áo (y ≈ 0.58–0.76 — chọn chỗ áo TỐI, vd áo navy ≈ 0.6), tránh vùng chú thích TikTok (≥ 0.85). scale 0.8–0.9. Người nói di chuyển/đổi cảnh thì chỉnh riêng từng khung.
 9. **Độ tương phản**: đo độ sáng nền sau khối chữ (lib/contrast.mjs `withBackground`) TRÊN VIDEO ĐÃ CHÈN CẢNH BỔ TRỢ, cho cả khung chữ lẫn tiêu đề (hookBg). **KHÔNG BAO GIỜ đảo thành chữ đen quầng sáng** (anh Nhật đã từ chối 16/10/2026: "t bảo bỏ mấy cái phông chữ kiểu này đi cơ mà?"; mã đã bỏ cơ chế đảo). Nền ≥ 0,55 → đo thử nhiều vị trí y (0.14…0.78) rồi dời khung sang chỗ nền tối (áo tối, mảng cây) mà không che mặt; vẫn sáng thì đổi cảnh bổ trợ tối hơn hoặc dùng mẫu có nền riêng (thẻ, mảng, bong bóng). Chụp soát ảnh cao `STILL_SCALE=1` để thấy rõ dấu tiếng Việt. Nền áo kẻ sọc/rối → chọn mẫu chữ đậm, màu nổi (vàng, trắng đậm), tránh màu tím/xanh đậm.
 10. **KHÔNG zoom vào chỗ quan trọng**: `punchZoom: false` (mặc định).
-11. **SFX — chỉ ở KHUNG CHỮ NHẤN**: bộ 20 tiếng anh Nhật chọn (`assets/sfx/nr-*.mp3`), mỗi mẫu đã gắn sẵn tiếng (templateSounds), `calloutSfx: 1`. Không đặt SFX ở tiêu đề mở đầu, chuyển cảnh hay chỗ khác (`sfx: []`). KHÔNG SFX meme/hài.
+11. **SFX — chỉ ở KHUNG CHỮ NHẤN**: bộ 20 tiếng anh Nhật chọn (`assets/sfx/nr-*.mp3`), mỗi mẫu đã gắn sẵn tiếng (templateSounds), `calloutSfx: 1`. Tiêu đề mở đầu: 1 whoosh nhẹ (+ riser ngắn dẫn vào ý đầu); không đặt SFX ở chuyển cảnh hay chỗ khác. KHÔNG SFX meme/hài.
     - **Thư viện 872 SFX** (nhánh `sfx-lib`, từ "Bộ 1000 Sound Xu Hướng" anh Nhật gửi 18/11/2026): DÙNG để các khung chữ không lặp mãi 1 tiếng và để chọn tiếng hợp nghĩa hơn (tiền → `money`, chụp ảnh → `camera`, gõ chữ → `keyboard`, thông báo → `notify`, con số đếm → `counter`, ý lớn → `impact`/`riser`, chuyển ý → `whoosh`). Lấy về: `bash cloud/sfx-lib.sh` (cloud); app trên máy tự lấy ở bước `setup`.
     - Cách gắn: thêm `sounds: [{"id":"lib/<nhóm>/<tên>.mp3","at":<giây so với lúc chữ hiện, âm = vào sớm>,"volume":0.4–0.8}]` vào khung chữ (ghi đè tiếng mặc định của mẫu). Mỗi khung 1 tiếng chính (+ 1 whoosh dẫn nếu cần), không chồng nhiều lớp.
     - Chọn tiếng từ `index.json` (nhóm, `dur`, `peak_db`, `mean_db`, tên gốc): ưu tiên tiếng ngắn (≤1,5 giây; riser ≤3 giây), mức gần nhau giữa các khung. Claude không nghe được → chọn theo nhóm + tên + số đo, rồi liệt kê "khung chữ – tiếng đã chọn" để anh Nhật nghe duyệt.
@@ -69,7 +69,7 @@ Biến video thô (quay mặt / ghi màn hình) thành video TikTok dọc 9:16 h
 
 ## Nội dung & pháp lý (bắt buộc)
 - Chỉ dùng thông tin có trong lời thoại/kịch bản. Không bịa số liệu, giá, pháp lý, tên.
-- Không viết cam kết lợi nhuận, "chắc chắn tăng giá", "số 1", "duy nhất", "rẻ nhất". Không đưa số điện thoại lên video.
+- Không viết cam kết lợi nhuận, "chắc chắn tăng giá", "số 1", "duy nhất", "rẻ nhất". Không đưa số điện thoại lên video, trừ khi anh Nhật yêu cầu (số của anh: chỉ đặt ở khung kêu gọi cuối).
 - Liệt kê các chỗ có số liệu/ngày tháng/pháp lý/tên riêng cần tự soát trước khi đăng (kể cả khi lời thoại tự mâu thuẫn, vd tiêu đề "4 tỷ" nhưng nói "4 tỷ 6"). Số liệu chưa tìm được nguồn → hỏi người dùng trước khi đưa lên khung chữ.
 
 ## Dựng trên máy người dùng (nhanh gấp ~2 lần, bản nét không nén) — ưu tiên khi đủ điều kiện
@@ -112,6 +112,10 @@ Cần: phiên Claude có máy ảo chạy lệnh được + quyền đọc repo 
 - "Chèn video để tránh bị 1 khung hình, chuyển cảnh chuyên nghiệp" → B-roll khớp nội dung.
 - "Bỏ meme hài, chuyên nghiệp"; "Không làm bừa, chắt lọc ý chính key".
 - "Cái template chữ thì phải dùng đa dạng lên, đừng có chỉ dùng 20 mấy mẫu" (6/12/2026) → quy tắc "Đa dạng mẫu" + `cloud/check-variety.mjs`.
+- "Đoạn đầu thiếu SFX" (11/12/2026, video Gamuda) → tiêu đề mở đầu ĐƯỢC có SFX nhẹ: `sfx: [{src:"sfx/lib/whoosh/…",at:0.05,volume:0.5}]` + 1 riser ngắn dẫn vào tên dự án; vẫn không SFX meme.
+- "Cắt cho t đừng có giày" → cảnh quay toàn thân: phóng ~1,22 lần neo phía trên (`crop=886:1574:97:0,scale=1080:1920`) để mất phần giày; dời lại khung chữ không che mặt.
+- "Chỗ này hơi tối" (cảnh trước sa bàn, nền đèn sau lưng) → đo độ sáng từng đoạn, đoạn tối thêm `eq=brightness=0.05:gamma=1.18`.
+- "Đoạn cuối để sđt 0919831301" → khi anh Nhật yêu cầu thì được đưa số điện thoại của anh lên khung kêu gọi cuối (mẫu `cardmsg`), giữ đến hết video.
 - "Nhớ làm bản nhẹ trước"; "Ảnh bìa đâu?" → luôn kèm ảnh bìa. (Dựng trên máy người dùng: soát bằng ảnh khung hình thay cho bản nhẹ — anh Nhật đồng ý 19/10/2026.)
 
 ## Cập nhật skill này
